@@ -131,7 +131,7 @@ body {
 }
 
 .social-icons a:hover {
-  color: #fff;
+  color: var(--white);
   background: var(--dark-pink);
   border-color: var(--dark-pink);
   transform: translateY(-4px);
@@ -293,6 +293,10 @@ border: 1px solid var(--pink);
   border-radius: 18px;
   box-shadow: var(--shadow);
 }
+.about-card p {
+    line-height: 1.7;
+    color: var(--muted);
+}
 .skill-card h3,
 .skills-section {
     background: var(--light-pink);
@@ -442,20 +446,20 @@ border: 1px solid var(--pink);
   font-family: 'Poppins', sans-serif;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--white);
-  background: var(--dark-pink);
+  color:var(--white);
+  background: var(--pink);
   background-image: none;
-  border: 2px solid var(--dark-pink);
+  border: 2px solid var(--pink);
   border-radius: 50px;
   cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .contact-form input.send-btn:hover {
-  background: var(--dark-pink2);
-  border-color: var(--dark-pink2);
+  background: var(--dark-pink);
+  border-color: var(--dark-pink);
   transform: translateY(-3px);
-  box-shadow: 0 8px 20px rgba(201, 92, 134, 0.35);
+  box-shadow: 0 8px 20px rgba(54, 49, 49, 0.3);
 }
 
 @media (max-width: 600px) {
