@@ -1,0 +1,173 @@
+:root {
+  --marron: #3b1f1a;
+  --jaune: #f3e58f;
+  --orange: #ff4d00;
+  --texte-clair: #fff5e1;
+  --texte-fonce: #3b1f1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: var(--marron);
+  color: var(--texte-clair);
+}
+
+section { padding: 80px 10%; }
+
+h2 { margin-bottom: 30px; color: var(--orange); font-size: 2.5rem; }
+
+/* En-tête */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 100px 5% 80px;
+  background: var(--marron);
+}
+
+.petit-titre {
+  color: var(--jaune);
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.hero h1 {
+  color: var(--orange);
+  font-size: clamp(4rem, 18vw, 12rem);
+  line-height: 0.9;
+}
+
+.signature {
+  font-family: "Brush Script MT", cursive;
+  color: var(--jaune);
+  font-size: 3.5rem;
+  margin-top: -30px;
+}
+
+.metier {
+  color: var(--texte-clair);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+/* Blocs jaunes */
+.bloc-jaune {
+  background: var(--jaune);
+  color: var(--texte-fonce);
+}
+
+.bloc-jaune h2 { color: var(--texte-fonce); font-size: 5rem; font-weight: 900; line-height: 1; }
+
+.etiquette {
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+/* À propos */
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.deux-colonnes img {
+  width: 100%;
+  border-radius: 30px;
+}
+
+/* Compétences */
+.pilules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.competence-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.competence-item img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.pilules span {
+  background: var(--jaune);
+  color: var(--texte-fonce);
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: bold;
+  text-align: center;
+}
+/* Projets */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.galerie img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+
+.galerie img:hover { transform: scale(1.04); }
+
+/* Services */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.carte {
+  background: var(--marron);
+  color: var(--jaune);
+  padding: 40px 20px;
+  border-radius: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Contact */
+#contact { text-align: center; }
+
+.bouton {
+  display: inline-block;
+  margin-top: 20px;
+  background: var(--orange);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.bouton:hover { background: #e04400; }
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--jaune);
+}
+
+/* Téléphone */
+@media (max-width: 700px) {
+  .deux-colonnes { grid-template-columns: 1fr; }
+}
