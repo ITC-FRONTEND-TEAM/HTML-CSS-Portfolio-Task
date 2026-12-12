@@ -1,0 +1,866 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Melyssa | Portfolio</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f3eb;
+    color: #263b2d;
+    transition: 0.4s;
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #f5f3eb;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: 0.4s;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #496b50;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #263b2d;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #789477;
+}
+
+/* THEME BUTTON */
+
+#themeButton {
+    background: #496b50;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 80vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 65px 10%;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("melyssa.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(22px);
+    transform: scale(1.08);
+    opacity: 0.32;
+    z-index: -1;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(245, 243, 235, 0.55);
+    z-index: -1;
+}
+
+.hero-text {
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #66866b;
+}
+
+.hero p {
+    font-size: 19px;
+    color: #68756a;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    background: #496b50;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #314d37;
+    transform: translateY(-4px);
+}
+
+/* PROFILE IMAGE */
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+}
+
+.hero-image img {
+    width: 310px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 30px;
+    border: 7px solid white;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+    transition: 0.4s;
+}
+
+.hero-image img:hover {
+    transform: translateY(-8px);
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 34px;
+    color: #496b50;
+    margin-bottom: 20px;
+}
+
+/* ABOUT */
+
+.about {
+    background: #e7e8dc;
+}
+
+.about p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.9;
+    color: #59675b;
+    font-size: 17px;
+}
+
+/* SKILLS */
+
+.skills {
+    background: #f5f3eb;
+}
+
+.skills > p {
+    color: #68756a;
+}
+
+.skill-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.skill-card {
+    background: #83ae83;
+    padding: 35px 20px;
+    border-radius: 22px;
+    color: white;
+    transition: 0.3s;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    background: #6d9b72;
+}
+
+.skill-card i {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.skill-card h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    line-height: 1.6;
+}
+
+/* MY PROJECTS */
+
+.projects {
+    background: #e7e8dc;
+}
+
+.projects > p,
+.journey > p {
+    color: #59675b;
+    line-height: 1.7;
+}
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.project-card {
+    background: #f5f3eb;
+    padding: 35px 25px;
+    border-radius: 22px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+    transition: 0.4s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.12);
+}
+
+.project-card i {
+    font-size: 35px;
+    color: #6d9b72;
+    margin-bottom: 20px;
+}
+
+.project-card h3 {
+    color: #496b50;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.project-card p {
+    color: #68756a;
+    line-height: 1.7;
+}
+
+/* MY JOURNEY */
+
+.journey {
+    background: #f5f3eb;
+}
+
+.journey-container {
+    max-width: 750px;
+    margin: 40px auto 0;
+    text-align: left;
+}
+
+.journey-card {
+    background: #e7e8dc;
+    border-left: 5px solid #83ae83;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 22px;
+    transition: 0.3s;
+}
+
+.journey-card:hover {
+    transform: translateX(8px);
+}
+
+.journey-card h3 {
+    color: #496b50;
+    margin-bottom: 12px;
+}
+
+.journey-card p {
+    color: #59675b;
+    line-height: 1.7;
+}
+
+/* CARD ANIMATIONS */
+
+.skill-card,
+.project-card,
+.journey-card {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity 0.7s ease, transform 0.7s ease,
+                box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.skill-card.show,
+.project-card.show,
+.journey-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* CONTACT */
+
+.contact {
+    background: #e7e8dc;
+}
+
+.contact p {
+    margin-bottom: 30px;
+    color: #59675b;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+}
+
+.social-links a {
+    color: #496b50;
+    font-size: 32px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #83ae83;
+    transform: translateY(-6px);
+}
+
+/* FOOTER */
+
+footer {
+    background: #263b2d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* BACK TO TOP */
+
+#backToTop {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: #496b50;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+    z-index: 99;
+    transition: 0.3s;
+}
+
+#backToTop:hover {
+    background: #314d37;
+    transform: translateY(-5px);
+}
+
+/* DARK MODE */
+
+body.dark-mode {
+    background: #18251d;
+    color: #f5f3eb;
+}
+
+body.dark-mode header {
+    background: #18251d;
+}
+
+body.dark-mode nav a {
+    color: #f5f3eb;
+}
+
+body.dark-mode .hero::after {
+    background: rgba(24, 37, 29, 0.78);
+}
+
+body.dark-mode .hero h1,
+body.dark-mode .hero p {
+    color: #f5f3eb;
+}
+
+body.dark-mode .about,
+body.dark-mode .contact,
+body.dark-mode .projects {
+    background: #263b2d;
+}
+
+body.dark-mode .about p,
+body.dark-mode .contact p,
+body.dark-mode .projects > p {
+    color: #d1dfd0;
+}
+
+body.dark-mode .skills,
+body.dark-mode .journey {
+    background: #18251d;
+}
+
+body.dark-mode .skills > p,
+body.dark-mode .journey > p {
+    color: #d1dfd0;
+}
+
+body.dark-mode .section h2 {
+    color: #a9c5a5;
+}
+
+body.dark-mode .social-links a {
+    color: #a9c5a5;
+}
+
+body.dark-mode .project-card {
+    background: #18251d;
+}
+
+body.dark-mode .project-card h3,
+body.dark-mode .journey-card h3 {
+    color: #a9c5a5;
+}
+
+body.dark-mode .project-card p,
+body.dark-mode .journey-card p {
+    color: #d1dfd0;
+}
+
+body.dark-mode .journey-card {
+    background: #263b2d;
+}
+
+body.dark-mode #backToTop {
+    background: #83ae83;
+    color: #18251d;
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-image img {
+        width: 260px;
+        height: 350px;
+    }
+
+    .skill-container,
+    .project-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .skill-container,
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">Melyssa.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#journey">Journey</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+
+        <button id="themeButton">🌙 Dark Mode</button>
+    </nav>
+
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-text">
+
+        <h1>Hello, I'm <span>Melyssa</span></h1>
+
+        <p>Creative Beginner Web Developer</p>
+
+        <a href="#about" class="btn">
+            Discover More
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="melyssa.jpg" alt="Melyssa">
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <h2>About Me</h2>
+
+    <p>
+        I am Melyssa, a beginner web developer.
+        I love learning new technologies and creating
+        beautiful websites. I am passionate about
+        programming, creativity and discovering new ideas.
+    </p>
+
+</section>
+
+<!-- MY PROJECTS -->
+
+<section class="section projects" id="projects">
+
+    <h2>My Projects</h2>
+
+    <p>Some projects I am working on and exploring</p>
+
+    <div class="project-container">
+
+        <div class="project-card">
+            <i class="fa-solid fa-globe"></i>
+            <h3>My Portfolio</h3>
+            <p>
+                My personal website, designed to introduce myself
+                and share my interests and skills.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <i class="fa-solid fa-microchip"></i>
+            <h3>Smart Gate System</h3>
+            <p>
+                An Arduino project using a sensor, LCD screen
+                and servo motor to create a smart gate.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h3>Arduino Experiments</h3>
+            <p>
+                Exploring electronics and programming
+                through simple Arduino projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MY JOURNEY -->
+
+<section class="section journey" id="journey">
+
+    <h2>My Journey</h2>
+
+    <p>Every step is part of my learning journey</p>
+
+    <div class="journey-container">
+
+        <div class="journey-card">
+            <h3><i class="fa-solid fa-seedling"></i> Getting Started</h3>
+            <p>
+                Discovering the world of technology
+                and starting to learn programming.
+            </p>
+        </div>
+
+        <div class="journey-card">
+            <h3><i class="fa-solid fa-code"></i> Web Development</h3>
+            <p>
+                Learning HTML and CSS and creating
+                my first personal website.
+            </p>
+        </div>
+
+        <div class="journey-card">
+            <h3><i class="fa-solid fa-rocket"></i> What's Next?</h3>
+            <p>
+                Improving my skills, exploring new technologies
+                and building more creative projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="section skills" id="skills">
+
+    <h2>My Skills</h2>
+
+    <p>Technologies and tools I am learning</p>
+
+    <div class="skill-container">
+
+        <div class="skill-card">
+            <i class="fa-brands fa-html5"></i>
+            <h3>HTML</h3>
+            <p>Creating website structure</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fa-brands fa-css3-alt"></i>
+            <h3>CSS</h3>
+            <p>Designing beautiful websites</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fa-brands fa-js"></i>
+            <h3>JavaScript</h3>
+            <p>Learning interactive websites</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fa-brands fa-python"></i>
+            <h3>Python</h3>
+            <p>Learning programming basics</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fa-solid fa-microchip"></i>
+            <h3>Arduino</h3>
+            <p>Creating electronic projects</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fa-solid fa-cube"></i>
+            <h3>Tinkercad</h3>
+            <p>Designing electronic circuits</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fa-solid fa-code"></i>
+            <h3>VS Code</h3>
+            <p>Writing and editing code</p>
+        </div>
+
+        <div class="skill-card">
+            <i class="fa-brands fa-github"></i>
+            <h3>GitHub</h3>
+            <p>Sharing and managing projects</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+
+    <h2>Contact Me</h2>
+
+    <p>Let's connect and share ideas!</p>
+
+    <div class="social-links">
+
+        <a href="mailto:Milissahadji13@gmail.com"
+           title="Email">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+
+        <a href="https://discord.com/users/1565684242355060736"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="Discord">
+            <i class="fa-brands fa-discord"></i>
+        </a>
+
+        <a href="https://github.com/milissahadji13-coder"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="GitHub">
+            <i class="fa-brands fa-github"></i>
+        </a>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>© 2026 Melyssa - My Portfolio</p>
+
+</footer>
+
+<!-- BACK TO TOP BUTTON -->
+
+<button id="backToTop" title="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const themeButton = document.getElementById("themeButton");
+
+// Load saved theme
+
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    themeButton.textContent = "☀️ Light Mode";
+}
+
+// Change theme
+
+themeButton.addEventListener("click", function() {
+
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+
+        themeButton.textContent = "☀️ Light Mode";
+
+        localStorage.setItem("theme", "dark");
+
+    } else {
+
+        themeButton.textContent = "🌙 Dark Mode";
+
+        localStorage.setItem("theme", "light");
+
+    }
+
+});
+
+// Card animation when scrolling
+
+const animatedCards = document.querySelectorAll(
+    ".skill-card, .project-card, .journey-card"
+);
+
+const cardObserver = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            cardObserver.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+animatedCards.forEach(function(card) {
+    cardObserver.observe(card);
+});
+
+// Back to Top button
+
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function() {
+
+    if (window.scrollY > 300) {
+        backToTop.style.display = "block";
+    } else {
+        backToTop.style.display = "none";
+    }
+
+});
+
+backToTop.addEventListener("click", function() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
