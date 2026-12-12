@@ -1,0 +1,270 @@
+/* 1. Colors and fonts: change them here and the whole site follows */
+:root {
+  --background: #181a1b;
+  --surface: #222526;
+  --text: #f2f3f3;
+  --text-soft: #b4babd;
+  --line: #34383a;
+  --accent: #3dff8b;
+  --heading-font: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+  --body-font: "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box; /
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; 
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--body-font);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3, .logo {
+  font-family: var(--heading-font);
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(100% - 3rem, 62rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  position: sticky; 
+  top: 0;
+  z-index: 1;
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding-block: 0.9rem;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+.intro-section {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4rem;
+  padding-block: 6rem;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+}
+
+.role {
+  color: var(--accent);
+  margin-block: 1rem;
+}
+
+.intro {
+  color: var(--text-soft);
+  max-width: 34rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.button {
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--text-soft);
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.button-main,
+.button-main:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--background);
+}
+
+.button-main:hover {
+  filter: brightness(0.88);
+}
+
+/* The green block behind the photo */
+.photo-frame {
+  background: var(--accent);
+  border-radius: 16px;
+  margin: 0 1rem 1rem 0;
+}
+
+.photo-frame img {
+  display: block;
+  width: 18rem;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 1;           
+  object-fit: cover;         
+  background: var(--surface); 
+  color: var(--text-soft);
+  border-radius: 16px;
+  transform: translate(1rem, 1rem); 
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 2rem;
+  padding-block: 4rem;
+  border-top: 1px solid var(--line);
+}
+
+h2 {
+  font-size: 1.8rem;
+}
+
+.section p {
+  max-width: 38rem;
+  color: var(--text-soft);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 2rem;
+}
+
+.skill-group {
+  border-top: 2px solid var(--accent);
+  padding-top: 1rem;
+}
+
+.skill-group ul {
+  list-style: none;
+  color: var(--text-soft);
+}
+
+.project {
+  background: var(--surface);
+  border: 1px dashed var(--text-soft);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  list-style: none;
+}
+
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.contact-links a:hover {
+  color: var(--accent);
+}
+
+.icon {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor; /* same color as the link text */
+  stroke-width: 2;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+  color: var(--text-soft);
+}
+
+@media (max-width: 48rem) {
+  .intro-section,
+  .section {
+    grid-template-columns: 1fr;
+  }
+
+  .intro-section {
+    gap: 3rem;
+    padding-block: 3rem;
+  }
+
+  .photo-frame {
+    order: -1; 
+    justify-self: start;
+  }
+
+  .photo-frame img {
+    width: 13rem;
+  }
+
+  html {
+    scroll-padding-top: 7rem; 
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
