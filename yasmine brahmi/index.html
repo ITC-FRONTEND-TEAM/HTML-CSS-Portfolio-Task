@@ -19,6 +19,7 @@
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button id="themeToggle" aria-label="Toggle dark mode">🌙</button>
         </nav>
     </header>
        <section class="home" id="home">
@@ -40,6 +41,9 @@
   <a href="https://github.com/yasminebrahmi27" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
     <i class="fa-brands fa-github"></i>
   </a>
+  <a href="mailto:yasminebrahmi27@gmail.com"
+           title="Email">
+            <i class="fa-solid fa-envelope"></i>
 </div>
       <div class="social-bottons">
         <a class="button primary-button" href="#about">Get to know me</a>
@@ -48,7 +52,7 @@
     </div>
 
     <div class="hero-pic">
-      <img src="images/avatar.png" alt="yasmine">
+      <img src="avatar.png" alt="yasmine">
     </div>
 
   </div>
@@ -59,15 +63,51 @@
                 <p class="above">A LITTLE INTRODUCTION</p>
                 <h2>About <span>me</span></h2>
             </div>
-            <div class="about-card">
-                <div>
-                    <p>
-                     I'm a first-year Computer Science student at Saad Dahlab University of Blida 1, passionate about learning web development. I have a strong interest in creating user-friendly and visually appealing websites.
-                     Right now, I'm focusing on HTML, CSS, and JavaScript.
-                     I am constantly seeking opportunities to enhance my skills and stay updated with the latest trends in web development.
-                    </p>
-                </div>
-            </div>
+           <div class="about-layout">
+
+  <div class="about-left">
+    <h3 class="journey-title">Who's <span>Y.B?</span></h3>
+
+    <div class="about-intro">
+      <p> 
+        A girl who loves coding and creating beautiful websites since childhood but didn't have the opportunity to explore it fully until now.
+       Had 2 bacaloreats.
+      </p>
+      <p>
+        I'm currently studying Computer Science (L1) at Saad Dahlab University of Blida 1.
+        I'm at the beginning of my journey in programming, building my foundations and
+        discovering what I can create with code.
+      </p>
+      <p>
+        Right now, I'm focusing on HTML and CSS while also learning C programming
+        and getting familiar with Git and GitHub.
+      </p>
+    </div>
+  </div>
+
+  <div class="journey">
+    <h3 class="journey-title">My <span>journey</span></h3>
+
+    <div class="journey-item">
+      <span class="journey-dot"></span>
+      <h4>BAC 2025</h4>
+      <p>Graduated from high school with 13.29 and studied MATH at Benyoucef Benkhedda-University of Algiers 1 only one semester.</p>
+    </div>
+
+    <div class="journey-item">
+      <span class="journey-dot"></span>
+      <h4>BAC 2026</h4>
+      <p>Passed with 14.36 and chose to study Computer Science at Saad Dahlab University of Blida 1.</p>
+    </div>
+    <div class="journey-item">
+      <span class="journey-dot"></span>
+      <h4>CS L1 student</h4>
+      <p>First year as a Computer Science student at Saad Dahlab University of Blida 1.Joined the ITC community </p>
+    </div>
+
+  </div>
+
+</div>
         </section>
 
         <section class="section skills-section" id="skills">
@@ -78,14 +118,14 @@
             <div class="skills-grid">
                 <article class="skill-card">
                     <h3>HTML</h3>
-                    <span class="learning-label">Familiar</span>
+                    <span class="learning-label"> learning</span>
                 </article>
                 <article class="skill-card">
                     <h3>CSS</h3>
-                    <span class="learning-label">Familiar</span>
+                    <span class="learning-label">learning</span>
                 </article>
                 <article class="skill-card">
-                    <h3>JavaScript</h3>
+                    <h3>C Programming</h3>
                     <span class="learning-label">Learning</span>
                 </article>
                 <article class="skill-card">
@@ -141,6 +181,51 @@
  <a class="logo" href="#home"></a>
         <p class="footer-small">© 2026 Yasmine Brahmi</p>
 </footer>
-    </main>      
+    </main>
+    <a href="#home" id="backToTop" aria-label="Back to top">
+  <i class="fa-solid fa-arrow-up"></i>
+</a>
+<script>
+  const backToTop = document.getElementById("backToTop");
+
+  window.addEventListener("scroll", () => {
+    backToTop.classList.toggle("show", window.scrollY > 300);
+  });
+  const themeToggle = document.getElementById("themeToggle");
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    const isDark = document.body.classList.contains("dark-mode");
+    themeToggle.textContent = isDark ? "☀️" : "🌙";
+
+    try {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch (e) {}
+  });
+document.documentElement.classList.add("js");
+
+  const journeyItems = document.querySelectorAll(".journey-item");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  journeyItems.forEach((item, i) => {
+    item.style.transitionDelay = `${i * 0.15}s`;
+    observer.observe(item);
+  });
+  try {
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      themeToggle.textContent = "☀️";
+    }
+  } catch (e) {}
+</script>      
 </body>
 </html>
